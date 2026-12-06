@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="km">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>PharmacoApsara</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/PHARMACO-APSARA/favicon.ico"/><link rel="preload" href="/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css" as="style">
+<link rel="stylesheet" href="/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css">
+<link rel="manifest" href="/PHARMACO-APSARA/manifest.webmanifest">
+<meta name="theme-color" content="#8E1F4F">
+<meta name="description" content="ឱសថវិទ្យាសម្រាប់និស្សិត · Pharmacology for students">
+<link rel="apple-touch-icon" href="/PHARMACO-APSARA/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PharmacoApsara">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>#pa-install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#8E1F4F;color:#fff;border:2px solid #D4AF37;box-shadow:0 8px 24px #0004;font:15px/1.45 system-ui,sans-serif;max-width:520px;margin:auto}#pa-install img{width:40px;height:40px;border-radius:10px}#pa-install b{display:block}#pa-install button{border:0;border-radius:10px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}#pa-go{background:#FFE7A3;color:#5C0F30}#pa-x{background:transparent;color:#fff;font-size:20px!important;padding:0 8px!important}</style>
+</head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/PHARMACO-APSARA/_expo/static/js/web/__expo-metro-runtime-852cfd124ba251ce4afb9a697cab0118.js" defer></script><script src="/PHARMACO-APSARA/_expo/static/js/web/__common-d224245c08174dbdd6af9d75305c4f10.js" defer></script><script src="/PHARMACO-APSARA/_expo/static/js/web/entry-b1abd09ed21bdb880532f4a7c13fad16.js" defer></script>
+
+<div id="pa-install" role="dialog" aria-label="Install PharmacoApsara"><img src="/PHARMACO-APSARA/icon-192.png" alt=""><div style="flex:1"><b>ដំឡើងកម្មវិធី · Install the app</b><span id="pa-msg">ប្រើបានដោយគ្មានអ៊ីនធឺណិត · Works offline</span></div><button id="pa-go">ដំឡើង</button><button id="pa-x" aria-label="Close">×</button></div>
+<script>
+(function(){
+  if ('serviceWorker' in navigator) addEventListener('load', function(){ navigator.serviceWorker.register('/PHARMACO-APSARA/sw.js', { scope: '/PHARMACO-APSARA/' }); });
+  var box = document.getElementById('pa-install'), go = document.getElementById('pa-go'), msg = document.getElementById('pa-msg');
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone || localStorage.getItem('pa-install-x')) return;
+  document.getElementById('pa-x').onclick = function(){ box.style.display = 'none'; localStorage.setItem('pa-install-x', '1'); };
+  var ask = null;
+  addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); ask = e; box.style.display = 'flex'; });
+  go.onclick = function(){ if (ask) { ask.prompt(); ask.userChoice.then(function(){ box.style.display = 'none'; }); } };
+  addEventListener('appinstalled', function(){ box.style.display = 'none'; });
+  // iPhone / iPad Safari has no install button: show how to add it
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { go.style.display = 'none'; msg.innerHTML = 'ចុច <b style="display:inline">ចែករំលែក ⬆</b> → <b style="display:inline">Add to Home Screen</b>'; setTimeout(function(){ box.style.display = 'flex'; }, 2500); }
+})();
+</script>
+</body>
+</html>

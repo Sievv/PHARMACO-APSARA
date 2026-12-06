@@ -1,0 +1,32 @@
+{
+  "name": "PharmacoApsara – ហ្វាម៉ាកូ អប្សរា",
+  "short_name": "PharmacoApsara",
+  "description": "ឱសថវិទ្យាសម្រាប់និស្សិត · Pharmacology for students (Khmer + English)",
+  "lang": "km",
+  "dir": "ltr",
+  "start_url": "/PHARMACO-APSARA/",
+  "scope": "/PHARMACO-APSARA/",
+  "id": "/PHARMACO-APSARA/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FCEFF4",
+  "theme_color": "#8E1F4F",
+  "icons": [
+    {
+      "src": "/PHARMACO-APSARA/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/PHARMACO-APSARA/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/PHARMACO-APSARA/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
