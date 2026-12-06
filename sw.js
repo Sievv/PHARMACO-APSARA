@@ -1,5 +1,5 @@
-// PharmacoApsara offline cache (version 553987e17a)
-const CACHE = 'pa-553987e17a';
+// PharmacoApsara offline cache (version 30af3ff63a)
+const CACHE = 'pa-30af3ff63a';
 const BASE = "/PHARMACO-APSARA";
 const CORE = ["/PHARMACO-APSARA/","/PHARMACO-APSARA/index.html","/PHARMACO-APSARA/manifest.webmanifest","/PHARMACO-APSARA/icon-192.png"];
 const SHELL = ["/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","/PHARMACO-APSARA/_expo/static/js/web/__expo-metro-runtime-852cfd124ba251ce4afb9a697cab0118.js","/PHARMACO-APSARA/_expo/static/js/web/__common-64bb054d6d8b8e9cb21a1597f23e8560.js","/PHARMACO-APSARA/_expo/static/js/web/entry-b1abd09ed21bdb880532f4a7c13fad16.js"];
