@@ -1,8 +1,8 @@
-// PharmacoApsara offline cache (version ba9090815b)
-const CACHE = 'pa-ba9090815b';
+// PharmacoApsara offline cache (version 75aaed0131)
+const CACHE = 'pa-75aaed0131';
 const BASE = "/PHARMACO-APSARA";
 const CORE = ["/PHARMACO-APSARA/","/PHARMACO-APSARA/index.html","/PHARMACO-APSARA/manifest.webmanifest","/PHARMACO-APSARA/icon-192.png"];
-const SHELL = ["/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","/PHARMACO-APSARA/_expo/static/js/web/__expo-metro-runtime-852cfd124ba251ce4afb9a697cab0118.js","/PHARMACO-APSARA/_expo/static/js/web/__common-53a97c084c521d51518557dde4350c77.js","/PHARMACO-APSARA/_expo/static/js/web/entry-9f6de0a111f413e9c6732f37fbcd10c4.js"];
+const SHELL = ["/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","/PHARMACO-APSARA/_expo/static/js/web/__expo-metro-runtime-852cfd124ba251ce4afb9a697cab0118.js","/PHARMACO-APSARA/_expo/static/js/web/__common-22f05516e3262714813a6ef1e3e0b213.js","/PHARMACO-APSARA/_expo/static/js/web/entry-4c230c23c64e868a97493eaac048ceb8.js"];
 // install: the page itself must be cached; big script files are tried one by one, so a slow or failed
 // download never blocks offline mode (they are cached again the first time the app uses them)
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => Promise.all(SHELL.map(u => c.add(u).catch(() => null)))))
