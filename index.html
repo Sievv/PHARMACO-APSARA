@@ -33,7 +33,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PharmacoApsara">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>#pa-install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#8E1F4F;color:#fff;border:2px solid #D4AF37;box-shadow:0 8px 24px #0004;font:15px/1.45 system-ui,sans-serif;max-width:520px;margin:auto}#pa-install img{width:40px;height:40px;border-radius:10px}#pa-install b{display:block}#pa-install button{border:0;border-radius:10px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}#pa-go{background:#FFE7A3;color:#5C0F30}#pa-x{background:transparent;color:#fff;font-size:20px!important;padding:0 8px!important}</style>
+<style>#pa-install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#8E1F4F;color:#fff;border:2px solid #D4AF37;box-shadow:0 8px 24px #0004;font:15px/1.45 system-ui,sans-serif;max-width:520px;margin:auto}#pa-install img{width:40px;height:40px;border-radius:10px}#pa-install b{display:block}#pa-install button{border:0;border-radius:10px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}#pa-go{background:#FFE7A3;color:#5C0F30}#pa-x{background:transparent;color:#fff;font-size:20px!important;padding:0 8px!important}
+#pa-inapp{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:10000;padding:14px 16px 12px;border-radius:18px;background:#8E1F4F;color:#fff;border:2px solid #D4AF37;box-shadow:0 10px 30px #0006;font:15px/1.5 system-ui,sans-serif;max-width:520px;margin:auto}
+#pa-inapp b{display:block;font-size:16px}#pa-inapp p{margin:6px 0 0}#pa-inapp small{opacity:.85;font-size:13px}#pa-inapp .s{margin-top:10px;padding-top:8px;border-top:1px solid #ffffff33}
+#pa-inapp .r{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}#pa-inapp .r button{flex:1;min-height:42px;border:0;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;padding:0 10px}
+#pa-ia-open{background:#FFE7A3;color:#5C0F30}#pa-ia-copy{background:#ffffff26;color:#fff;border:1px solid #ffffff66!important}
+#pa-ia-x{position:absolute;right:6px;top:4px;background:none;border:0;color:#fff;font-size:22px;padding:4px 10px;cursor:pointer}
+#pa-ia-arrow{position:absolute;right:44px;top:-6px;font-size:26px;color:#FFE7A3;animation:paup 1s ease-in-out infinite}@keyframes paup{50%{transform:translate(4px,-6px)}}</style>
 </head>
 
   <body>
@@ -51,6 +57,32 @@
   if ('serviceWorker' in navigator) addEventListener('load', function(){ navigator.serviceWorker.register('/PHARMACO-APSARA/sw.js', { scope: '/PHARMACO-APSARA/' }); });
   var box = document.getElementById('pa-install'), go = document.getElementById('pa-go'), msg = document.getElementById('pa-msg');
   var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  // Opened from a link inside Facebook, Messenger, Instagram, TikTok…: their built-in browser cannot install apps.
+  // Say so, and help to reopen the page in Safari (iPhone) or Chrome (Android).
+  var ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua);
+  var apps = [[/Messenger|MessengerForiOS|FB_IAB.MESSENGER/i, 'Messenger'], [/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i, 'Facebook'], [/Instagram/i, 'Instagram'],
+    [/musical_ly|TikTok|BytedanceWebview|trill/i, 'TikTok'], [/ Line[/]/i, 'LINE'], [/Zalo/i, 'Zalo'], [/Snapchat/i, 'Snapchat'], [/Twitter/i, 'X']];
+  var inApp = null; for (var i = 0; i < apps.length; i++) if (apps[i][0].test(ua)) { inApp = apps[i][1]; break; }
+  if (!standalone && inApp && !sessionStorage.getItem('pa-inapp-x')) {
+    var here = location.href, br = ios ? 'Safari' : 'Chrome';
+    var open = ios ? 'x-safari-' + here
+      : 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(here) + ';end';
+    var w = document.createElement('div'); w.id = 'pa-inapp';
+    w.innerHTML = '<div id="pa-ia-arrow">↗</div><b>⚠️ កំពុងបើកក្នុង ' + inApp + '</b>'
+      + '<p>ដើម្បីដំឡើងកម្មវិធី សូមបើកក្នុង <b style="display:inline">' + br + '</b><br><small>To install the app, open this page in ' + br + '</small></p>'
+      + '<div class="r"><button id="pa-ia-open">បើកក្នុង ' + br + '</button><button id="pa-ia-copy">ចម្លងតំណ · Copy link</button></div>'
+      + '<p class="s">ឬចុច <b style="display:inline">' + (ios ? '•••' : '⋮') + '</b> ខាងលើ → <b style="display:inline">' + (ios ? 'Open in external browser' : 'Open in Chrome') + '</b><br><small>'
+      + (ios ? 'Then in Safari: Share ⬆ → Add to Home Screen' : 'Then in Chrome: ⋮ → Install app') + '</small></p><button id="pa-ia-x" aria-label="Close">×</button>';
+    document.body.appendChild(w);
+    document.getElementById('pa-ia-open').onclick = function(){ location.href = open; };
+    document.getElementById('pa-ia-copy').onclick = function(){
+      var btn = this, done = function(){ btn.textContent = '✓ បានចម្លង · Copied'; };
+      var old = function(){ var t = document.createElement('textarea'); t.value = here; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.focus(); t.select(); try { document.execCommand('copy'); done(); } catch (e) { prompt('Copy:', here); } t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(here).then(done, old); else old();
+    };
+    document.getElementById('pa-ia-x').onclick = function(){ w.remove(); sessionStorage.setItem('pa-inapp-x', '1'); };
+    return; // the install banner below cannot work in here
+  }
   if (standalone || localStorage.getItem('pa-install-x')) return;
   document.getElementById('pa-x').onclick = function(){ box.style.display = 'none'; localStorage.setItem('pa-install-x', '1'); };
   var ask = null;
