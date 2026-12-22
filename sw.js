@@ -1,8 +1,8 @@
-// PharmacoApsara offline cache (version 624e053f6b)
-const CACHE = 'pa-624e053f6b';
+// PharmacoApsara offline cache (version 02ad679d7b)
+const CACHE = 'pa-02ad679d7b';
 const BASE = "/PHARMACO-APSARA";
 const CORE = ["/PHARMACO-APSARA/","/PHARMACO-APSARA/index.html","/PHARMACO-APSARA/manifest.webmanifest","/PHARMACO-APSARA/icon-192.png"];
-const SHELL = ["/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","/PHARMACO-APSARA/_expo/static/js/web/entry-c577de32b644b1e545ecc035472f7b5a.js"];
+const SHELL = ["/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","/PHARMACO-APSARA/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","/PHARMACO-APSARA/_expo/static/js/web/entry-dc75862f48da8258572d2d44b3a9359c.js"];
 // install: the page itself must be cached; big script files are tried one by one, so a slow or failed
 // download never blocks offline mode (they are cached again the first time the app uses them)
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => Promise.all(SHELL.map(u => c.add(u).catch(() => null)))))
